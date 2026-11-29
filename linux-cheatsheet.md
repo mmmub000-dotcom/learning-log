@@ -63,3 +63,63 @@
 | No such file or directory | 先 `ls` 看看东西在不在，检查路径 |
 | File exists | 那个东西已经存在了 |
 | is a directory | 是文件夹，删除要用 `rm -r` |
+
+## 权限
+
+### 看懂权限字符串
+-rw-r--r--  =  类型 + owner(你) + group(同组) + others(其他人)
+- 第 1 个字符：`-` 是文件，`d` 是文件夹
+- 后面每 3 个一组，固定顺序 r w x，`-` 表示没有这个权限
+
+| 字母 | 对文件 | 对文件夹 |
+|---|---|---|
+| r | 能看内容 | 能 ls 列出里面的东西 |
+| w | 能修改 | 能在里面新建/删除文件 |
+| x | 能当程序运行 | 能 cd 进去 |
+
+### chmod 字母写法：chmod 谁 +/- 权限 文件
+- 谁：u=自己 g=group o=others a=全部
+- `+` 加上，`-` 去掉
+- 例：`chmod u+x a.sh`、`chmod go-r a.txt`、`chmod a+r a.txt`
+
+### chmod 数字写法：r=4 w=2 x=1，每组相加
+| 数字 | 权限 | 常见用途 |
+|---|---|---|
+| 755 | rwxr-xr-x | 脚本、文件夹 |
+| 644 | rw-r--r-- | 普通文件（默认） |
+| 600 | rw------- | 密码、密钥 |
+| 700 | rwx------ | 只有自己能用 |
+
+### 脚本
+- 脚本 = 装着命令的文件，.sh 结尾
+- 运行：`./hello.sh`（./ = 当前文件夹里的）
+- 报 permission denied → 没有 x 权限 → `chmod u+x hello.sh`
+
+### 其他
+| 命令 | 作用 |
+|---|---|
+| `ls -l 文件` | 查看权限 |
+| `sudo 命令` | 用管理员身份执行（要输开机密码，输入时不显示）⚠️ 慎用 |
+| `sudo chown 用户 文件` | 改文件的主人（自己的 Mac 上很少用到） |
+
+## 补充
+| 命令 / 技巧 | 作用 |
+|---|---|
+| `touch 文件` | 新建一个空文件 |
+| `open -a "App 名" 文件` | 用指定的软件打开文件 |
+| `code 文件` | 用 VS Code 打开（要先在 VS Code 里装 Shell Command） |
+| `↑` 键 | 调出上一条命令 |
+| printf 最后也要加 `\n` | 否则下一次 >> 追加的内容会接在同一行 |
+| 外面用单引号 | 内容本身带双引号、或者带 ! 的时候 |
+
+## 常见错误
+- 选项要放在对象前面：`ls -la Desktop` ✅，`ls Desktop -la` ❌
+- grep 一定要写文件名，否则会卡住 → Ctrl + C
+- git 的命令前面都要加 `git`：`git commit` ✅，`commit` ❌
+- 粘贴密码 / token 时屏幕上不显示，粘贴一次直接回车
+
+## Git 基本流程
+改文件 → `git add 文件` → `git commit -m "说明"` → `git push`
+- `git status`：查看现在有哪些改动（红色 = 还没 add，绿色 = 已经 add）
+- push 要输密码时，填 Personal Access Token，不是 GitHub 登录密码
+
