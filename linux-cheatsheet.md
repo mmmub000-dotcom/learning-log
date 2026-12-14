@@ -137,3 +137,19 @@
 | `kill PID` | 关掉进程 |
 | `kill -9 PID` | 强制关掉（卡死的时候用）⚠️ 别乱 kill 不认识的 |
 | `Ctrl + C` | 关掉前台正在跑的进程 |
+
+## 远程：SSH 和 scp
+- SSH = 安全连接另一台电脑；私钥 🔑 留在自己电脑，公钥 🔒 交给对方
+- 钥匙放在 ~/.ssh/：id_ed25519（私钥，600，绝不外传）、id_ed25519.pub（公钥）
+
+| 命令 | 作用 |
+|---|---|
+| `ssh-keygen -t ed25519 -C "邮箱"` | 生成钥匙（已经有了就别再生成，会覆盖） |
+| `pbcopy < ~/.ssh/id_ed25519.pub` | 复制公钥，粘贴到 GitHub → Settings → SSH keys |
+| `ssh -T git@github.com` | 测试 GitHub 认不认我 |
+| `ssh 用户名@地址` | 登录远程电脑 |
+| `git remote -v` | 看 repo 连的是哪个地址 |
+| `git remote set-url origin git@github.com:用户/repo.git` | 改成 SSH 地址，以后 push 不用 token |
+| `scp 文件 用户@地址:路径` | 上传到远程 |
+| `scp 用户@地址:路径 本地路径` | 从远程下载 |
+| `scp -r 文件夹 用户@地址:路径` | 传整个文件夹 |
