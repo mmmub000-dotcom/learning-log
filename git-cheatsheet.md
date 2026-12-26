@@ -1,0 +1,46 @@
+# Git Cheatsheet
+
+## 基本概念
+- Git = 给文件夹拍照存档的工具，每一张照片叫一次 commit
+- repo（仓库）= 被 Git 管理的文件夹，历史都存在隐藏的 .git 文件夹里（别动它）
+
+## 三个区域
+工作区 → `git add` → 暂存区 → `git commit` → 仓库
+- 工作区：正在改的文件
+- 暂存区：准备拍进这次照片的改动
+- 仓库：存好的历史
+- 分两步的好处：可以只挑一部分改动放进这次 commit
+
+## git status 怎么看
+| 显示 | 意思 |
+|---|---|
+| 红色 Untracked files | 新文件，Git 从来没管过 |
+| 红色 Changes not staged for commit | 管着的文件被改了，还没 add |
+| 绿色 Changes to be committed | 已经 add，等着 commit |
+| nothing to commit, working tree clean | 全部存好了 |
+
+## 常用命令
+| 命令 | 作用 |
+|---|---|
+| `git init` | 让当前文件夹开始被 Git 管理 |
+| `git status` | 看现在的状态（不确定的时候先跑它） |
+| `git add 文件` | 放进暂存区 |
+| `git commit -m "说明"` | 拍照存档 |
+| `git log` | 看所有 commit，最新的在最上面（q 退出） |
+| `git log --oneline` | 精简版，每个 commit 一行 |
+| `git diff` | 看还没 add 的改动 |
+| `git diff --staged` | 看已经 add 的改动 |
+
+⚠️ 已经 add 的改动，git diff 什么都不显示，要用 --staged
+⚠️ 顺序：改文件 → 保存 → add → commit。没保存就 add 等于白 add
+
+## .gitignore
+- 写在里面的文件，Git 会忽略
+- 一行一个，`*` 是通配符：`*.log` = 所有 .log 文件
+- 原则：自己写的存，电脑生成的不存
+- 该忽略的：密码 / token / 密钥、编译产物（a.out、hello）、.DS_Store、大数据文件
+- .gitignore 本身要 commit
+
+## 好习惯
+- commit 之前先 `git diff` 看一眼
+- commit 说明要具体：❌ "update"，✅ "Add processes section to cheatsheet"
