@@ -76,3 +76,18 @@
 
 - `git status` 显示 both modified = 正在冲突
 - `git merge --abort`：放弃这次合并，回到合并之前
+
+## 本地和远程
+- 一个 repo 有两份：电脑上（local）和 GitHub 上（remote，名字叫 origin）
+- 两份不会自动同步，要手动 push / pull
+
+| 命令 | 方向 | 作用 |
+|---|---|---|
+| `git clone 地址` | GitHub → 电脑 | 第一次下载整个 repo（只用一次） |
+| `git push` | 电脑 → GitHub | 上传本地的新 commit |
+| `git pull` | GitHub → 电脑 | 下载 GitHub 上的新 commit 并合并 |
+| `git remote -v` | | 查看连的是哪个远程地址 |
+
+- push 被拒绝，显示 rejected ... fetch first → GitHub 上有本地没有的 commit → 先 `git pull` 再 `git push`
+- pull 时两边改了同一行 → 冲突，按三步口诀解决
+- ✅ 好习惯：每次开始干活之前，先 `git pull`
